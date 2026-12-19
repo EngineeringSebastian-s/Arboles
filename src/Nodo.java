@@ -53,5 +53,4 @@ public class Nodo {
     public void setLd(Nodo ld) {
         this.ld = ld;
     }
-
 }

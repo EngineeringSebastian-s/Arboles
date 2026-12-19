@@ -4,13 +4,14 @@ public class ArbolBinario {
 
     private Nodo Raiz;
     public String Name;
-    public int Acum =0;
+    public int Acum = 0;
 
     public ArbolBinario() {
         this.Raiz = null;
     }
+
     public ArbolBinario(String Name) {
-        this.Name=Name;
+        this.Name = Name;
         this.Raiz = null;
     }
 
@@ -28,18 +29,22 @@ public class ArbolBinario {
 
     public void Preorder(Nodo R) {
         if (R != null) {
-            System.out.printf("%-10s%-20s%-10s%-20s%-10s%-20s%-1s\n","|",R.getCedula(),"|",R.getNombre(),"|",R.getEdad(),"|");
+            System.out.printf(
+                    "%-10s%-20s%-10s%-20s%-10s%-20s%-1s\n",
+                    "|", R.getCedula(), "|", R.getNombre(), "|", R.getEdad(), "|");
             Preorder(R.getLi());
             Preorder(R.getLd());
         }
     }
 
-    public void ShowPreOrder(){
+    public void ShowPreOrder() {
         System.out.println("");
         System.out.println("¯".repeat(91));
-        System.out.printf("%-1s%-40s%-9s%-40s%-1s\n","|", "", "PreOrden", "","|");
+        System.out.printf("%-1s%-40s%-9s%-40s%-1s\n", "|", "", "PreOrden", "", "|");
         System.out.println("-".repeat(91));
-        System.out.printf("%-10s%-20s%-10s%-20s%-10s%-20s%-1s\n","|","Cedula","|","Nombre","|","Edad","|");
+        System.out.printf(
+                "%-10s%-20s%-10s%-20s%-10s%-20s%-1s\n",
+                "|", "Cedula", "|", "Nombre", "|", "Edad", "|");
         System.out.println("-".repeat(91));
         this.Preorder(this.getRaiz());
         System.out.println("-".repeat(91));
@@ -48,17 +53,21 @@ public class ArbolBinario {
     public void Inorder(Nodo R) {
         if (R != null) {
             this.Inorder(R.getLi());
-            System.out.printf("%-10s%-20s%-10s%-20s%-10s%-20s%-1s\n","|",R.getCedula(),"|",R.getNombre(),"|",R.getEdad(),"|");
+            System.out.printf(
+                    "%-10s%-20s%-10s%-20s%-10s%-20s%-1s\n",
+                    "|", R.getCedula(), "|", R.getNombre(), "|", R.getEdad(), "|");
             this.Inorder(R.getLd());
         }
     }
 
-    public void ShowInOrder(){
+    public void ShowInOrder() {
         System.out.println("");
         System.out.println("¯".repeat(91));
-        System.out.printf("%-1s%-40s%-9s%-40s%-1s\n","|", "", "InOrden", "","|");
+        System.out.printf("%-1s%-40s%-9s%-40s%-1s\n", "|", "", "InOrden", "", "|");
         System.out.println("-".repeat(91));
-        System.out.printf("%-10s%-20s%-10s%-20s%-10s%-20s%-1s\n","|","Cedula","|","Nombre","|","Edad","|");
+        System.out.printf(
+                "%-10s%-20s%-10s%-20s%-10s%-20s%-1s\n",
+                "|", "Cedula", "|", "Nombre", "|", "Edad", "|");
         System.out.println("-".repeat(91));
         this.Inorder(this.getRaiz());
         System.out.println("-".repeat(91));
@@ -69,16 +78,20 @@ public class ArbolBinario {
         if (R != null) {
             this.Postorder(R.getLi());
             this.Postorder(R.getLd());
-            System.out.printf("%-10s%-20s%-10s%-20s%-10s%-20s%-1s\n","|",R.getCedula(),"|",R.getNombre(),"|",R.getEdad(),"|");
+            System.out.printf(
+                    "%-10s%-20s%-10s%-20s%-10s%-20s%-1s\n",
+                    "|", R.getCedula(), "|", R.getNombre(), "|", R.getEdad(), "|");
         }
     }
 
-    public void ShowPostOrder(){
+    public void ShowPostOrder() {
         System.out.println("");
         System.out.println("¯".repeat(91));
-        System.out.printf("%-1s%-40s%-9s%-40s%-1s\n","|", "", "PosOrden", "","|");
+        System.out.printf("%-1s%-40s%-9s%-40s%-1s\n", "|", "", "PosOrden", "", "|");
         System.out.println("-".repeat(91));
-        System.out.printf("%-10s%-20s%-10s%-20s%-10s%-20s%-1s\n","|","Cedula","|","Nombre","|","Edad","|");
+        System.out.printf(
+                "%-10s%-20s%-10s%-20s%-10s%-20s%-1s\n",
+                "|", "Cedula", "|", "Nombre", "|", "Edad", "|");
         System.out.println("-".repeat(91));
         this.Postorder(this.getRaiz());
         System.out.println("-".repeat(91));
@@ -122,7 +135,7 @@ public class ArbolBinario {
         boolean sw = false;
 
         while (B != null && sw == false) {
-            //Aux = B;
+            // Aux = B;
             if (dato.compareTo(B.getCedula()) > 0) {
                 Aux = B;
                 B = B.getLd();
@@ -239,11 +252,15 @@ public class ArbolBinario {
         if (sw == false) {
             JOptionPane.showMessageDialog(null, " La cedula no existe");
         } else {
-            if (Aux.getLi() == B && Aux.getLd()!=null) {
-                JOptionPane.showMessageDialog(null, " El hermano de " + B.getCedula() + " son " + Aux.getLd().getCedula());
-            } else if (Aux.getLd() == B &&Aux.getLi()!=null) {
-                JOptionPane.showMessageDialog(null, " Los hermanos de " + B.getCedula() + " son " + Aux.getLi().getCedula());
-            } else{
+            if (Aux.getLi() == B && Aux.getLd() != null) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        " El hermano de " + B.getCedula() + " son " + Aux.getLd().getCedula());
+            } else if (Aux.getLd() == B && Aux.getLi() != null) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        " Los hermanos de " + B.getCedula() + " son " + Aux.getLi().getCedula());
+            } else {
                 JOptionPane.showMessageDialog(null, " No tiene hermanos");
             }
         }
@@ -268,10 +285,10 @@ public class ArbolBinario {
 
         if (sw == false) {
             JOptionPane.showMessageDialog(null, " La cedula no existe");
-        } else if(Aux.getCedula()!=null) {
-            JOptionPane.showMessageDialog(null, " El padre de la cedula " + B.getCedula() + " es " + Aux.getCedula());
-        }
-        else JOptionPane.showMessageDialog(null, " La raiz no tiene padre");
+        } else if (Aux.getCedula() != null) {
+            JOptionPane.showMessageDialog(
+                    null, " El padre de la cedula " + B.getCedula() + " es " + Aux.getCedula());
+        } else JOptionPane.showMessageDialog(null, " La raiz no tiene padre");
     }
 
     public void SearchChild(String dato) {
@@ -293,27 +310,42 @@ public class ArbolBinario {
             JOptionPane.showMessageDialog(null, " La cedula no existe");
         } else {
             if (B.getLi() != null && B.getLd() != null) {
-                JOptionPane.showMessageDialog(null, " Los hijos de la cedula " + B.getCedula() + " son " + B.getLi().getCedula() + " y " + B.getLd().getCedula());
+                JOptionPane.showMessageDialog(
+                        null,
+                        " Los hijos de la cedula "
+                                + B.getCedula()
+                                + " son "
+                                + B.getLi().getCedula()
+                                + " y "
+                                + B.getLd().getCedula());
             } else if (B.getLi() == null && B.getLd() == null) {
                 JOptionPane.showMessageDialog(null, " El nodo no tiene hijos");
             } else if (B.getLi() == null && B.getLd() != null) {
-                JOptionPane.showMessageDialog(null, " El hijo derecho de la cedula " + B.getCedula() + " es " + B.getLd().getCedula());
+                JOptionPane.showMessageDialog(
+                        null,
+                        " El hijo derecho de la cedula "
+                                + B.getCedula()
+                                + " es "
+                                + B.getLd().getCedula());
             } else {
-                JOptionPane.showMessageDialog(null, " El hijo izquierdo de la cedula " + B.getCedula() + " es " + B.getLi().getCedula());
+                JOptionPane.showMessageDialog(
+                        null,
+                        " El hijo izquierdo de la cedula "
+                                + B.getCedula()
+                                + " es "
+                                + B.getLi().getCedula());
             }
-
         }
     }
 
     public int CountRoots(Nodo B) {
 
         if (B != null) {
-            if(B.getLi()!=null || B.getLd()!=null){
+            if (B.getLi() != null || B.getLd() != null) {
                 Acum++;
             }
             this.CountRoots(B.getLi());
             this.CountRoots(B.getLd());
-
         }
         return Acum;
     }
@@ -335,55 +367,86 @@ public class ArbolBinario {
             }
         }
 
-        JOptionPane.showMessageDialog(null, "\n El nivel del nodo es de  " + (j+1));
-
+        JOptionPane.showMessageDialog(null, "\n El nivel del nodo es de  " + (j + 1));
     }
-
-
 
     public void TreeLeaves(Nodo nodo, int profundidad) {
 
-        if(nodo!=null){
+        if (nodo != null) {
             if (nodo.getLi() == null && nodo.getLd() == null) {
-                System.out.println("Hoja  - " + "Nombre: "+nodo.getNombre() + "  Cedula: " + nodo.getCedula() +" Edad: "+ nodo.getEdad() + " Nivel: " + profundidad);
+                System.out.println(
+                        "Hoja  - "
+                                + "Nombre: "
+                                + nodo.getNombre()
+                                + "  Cedula: "
+                                + nodo.getCedula()
+                                + " Edad: "
+                                + nodo.getEdad()
+                                + " Nivel: "
+                                + profundidad);
             }
 
             TreeLeaves(nodo.getLi(), profundidad + 1);
             TreeLeaves(nodo.getLd(), profundidad + 1);
         }
-
     }
 
     public void DataByLevel(Nodo F, int nivel, int j) {
 
-        if (F!=null){
+        if (F != null) {
 
-            if (j==nivel) {
-                System.out.println("Nombre: "+F.getNombre() + "  Cedula: " + F.getCedula() +" Edad: "+ F.getEdad() + " Nivel: "+j);
+            if (j == nivel) {
+                System.out.println(
+                        "Nombre: "
+                                + F.getNombre()
+                                + "  Cedula: "
+                                + F.getCedula()
+                                + " Edad: "
+                                + F.getEdad()
+                                + " Nivel: "
+                                + j);
             }
 
-            DataByLevel(F.getLi(), nivel,j + 1);
-            DataByLevel(F.getLd(), nivel,j+ 1);
+            DataByLevel(F.getLi(), nivel, j + 1);
+            DataByLevel(F.getLd(), nivel, j + 1);
         }
-
     }
 
     void GradeNodes(Nodo B) {
 
-        if(B!=null) {
-            if(B.getLi()!=null && B.getLd()!=null){
-                System.out.println("Nombre: "+B.getNombre() + "  Cedula: " + B.getCedula() +" Edad: "+ B.getEdad() + " Grado: "+2 );
-            }
-            else if(B.getLi()!=null||B.getLd()!=null){
-                System.out.println("Nombre: "+B.getNombre() + "  Cedula: " + B.getCedula() +" Edad: "+ B.getEdad() + " Grado: "+1 );
-            }
-            else System.out.println("Nombre: "+B.getNombre() + "  Cedula: " + B.getCedula() +" Edad: "+ B.getEdad() + " Grado: "+0 );
+        if (B != null) {
+            if (B.getLi() != null && B.getLd() != null) {
+                System.out.println(
+                        "Nombre: "
+                                + B.getNombre()
+                                + "  Cedula: "
+                                + B.getCedula()
+                                + " Edad: "
+                                + B.getEdad()
+                                + " Grado: "
+                                + 2);
+            } else if (B.getLi() != null || B.getLd() != null) {
+                System.out.println(
+                        "Nombre: "
+                                + B.getNombre()
+                                + "  Cedula: "
+                                + B.getCedula()
+                                + " Edad: "
+                                + B.getEdad()
+                                + " Grado: "
+                                + 1);
+            } else
+                System.out.println(
+                        "Nombre: "
+                                + B.getNombre()
+                                + "  Cedula: "
+                                + B.getCedula()
+                                + " Edad: "
+                                + B.getEdad()
+                                + " Grado: "
+                                + 0);
             GradeNodes(B.getLi());
             GradeNodes(B.getLd());
-
         }
-
-
     }
-
 }
